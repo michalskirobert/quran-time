@@ -1,0 +1,9 @@
+{
+  "common": { "loading": "Loading..." },
+  "quran": { "verse": "Wers" },
+  "screens": {
+    "verses": "Verses",
+    "settings": "Settings",
+    "clock": "Clock"
+  }
+}
