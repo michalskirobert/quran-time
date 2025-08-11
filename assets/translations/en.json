@@ -1,10 +1,18 @@
 {
-  "common": { "loading": "Loading..." },
+  "api": {
+    "verseNotFound": "Verse {{verse}} was not found"
+  },
+  "common": {
+    "loading": "Loading...",
+    "versionApp": "Version",
+    "createdBy": "Created by",
+    "language": "Language",
+    "searchVersePlaceholder": "Enter surah:ayah, e.g. 14:44"
+  },
   "quran": { "verse": "Verse" },
   "screens": {
     "verses": "Verses",
     "settings": "Settings",
-    "clock": "Clock",
-    "kluczyk": "keys"
+    "clock": "Clock"
   }
 }

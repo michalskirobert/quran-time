@@ -1,38 +1,36 @@
 import React from "react";
-import { View, StyleSheet } from "react-native";
-import { Text, Divider } from "react-native-paper";
+import { Image, StyleSheet } from "react-native";
+import { useTranslation } from "react-i18next";
+import { NURBYTE_SOFTWARE_LAB } from "@utils/constants";
+import { Screen } from "@shared/screen";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { Text } from "react-native-paper";
 
 const SettingsScreen = () => {
+  const { t } = useTranslation();
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Ustawienia</Text>
-      <Divider style={styles.divider} />
+    <Screen title={t("screens:settings")}>
       <LanguageSwitcher />
-      <Text style={styles.info}>Wersja aplikacji: 1.0.0</Text>
-      <Text style={styles.info}>Utworzona przez NurByte software lab</Text>
-    </View>
+      <Image source={require("@assets/logo.png")} style={styles.image} />
+      <Text style={styles.info}>{t("common:versionApp")}: 1.0.0</Text>
+      <Text style={styles.info}>
+        {t("common:createdBy")} {NURBYTE_SOFTWARE_LAB}
+      </Text>
+    </Screen>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    backgroundColor: "#fff",
-  },
-  divider: {
-    marginBottom: 20,
-  },
   info: {
     fontSize: 16,
     marginBottom: 10,
   },
-  title: {
-    fontSize: 24,
-    fontWeight: "700",
-    marginBottom: 20,
-    marginTop: 50,
+  image: {
+    width: 150,
+    height: 150,
+    objectFit: "contain",
+    margin: "auto",
   },
 });
 

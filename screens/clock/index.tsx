@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 
 import { useQuran } from "@hooks/use-quran";
 import { useFontsLoader } from "@hooks/use-fonts";
-import { LanguageCode } from "@src/hooks/use-quran/types";
 import { TimeVerseProps } from "./types";
 import { DEFAULT_VERSE_TO_DISPLAY_VALUES } from "./utils";
 import { Verse } from "./Verse";
@@ -19,8 +18,8 @@ const ClockScreen = () => {
     outputRange: ["-10deg", "10deg"],
   });
 
-  const { data, isFetching, isError } = useQuran({
-    language: i18n.language as LanguageCode,
+  const { data, isFetching } = useQuran({
+    randomIfNotFound: true,
   });
 
   const [currentTime, setCurrentTime] = useState(() =>
@@ -75,7 +74,7 @@ const ClockScreen = () => {
           <Text style={styles.title}>Quran Time</Text>
           <Text style={styles.time}>{currentTime}</Text>
         </View>
-        <Verse {...{ ...verseToDisplay, isError, isFetching }} />
+        <Verse {...{ ...verseToDisplay, isFetching }} />
       </Animated.View>
     </View>
   );

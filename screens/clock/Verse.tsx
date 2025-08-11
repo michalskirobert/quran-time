@@ -1,10 +1,9 @@
 import { StyleSheet, View } from "react-native";
-import { Text } from "react-native-paper";
+import { ActivityIndicator, MD2Colors, Text } from "react-native-paper";
 import { TimeVerseProps } from "./types";
 
 interface VerseProps extends TimeVerseProps {
   isFetching: boolean;
-  isError: boolean;
 }
 
 export const Verse = ({
@@ -14,17 +13,17 @@ export const Verse = ({
   surahName,
   surahNumber,
   text,
-  isError,
   isFetching,
 }: VerseProps) => {
-  if (isFetching) return;
+  if (isFetching)
+    return <ActivityIndicator animating={true} color={MD2Colors.red800} />;
 
   return (
     <>
       <View style={styles.pageHeader}>
         <Text style={styles.surahName}>
           ({surahNumber}){surahName}{" "}
-          {surahEnglishName ? `(${surahEnglishName})` : ""}{" "}
+          {!!surahEnglishName ? `(${surahEnglishName})` : ""}{" "}
         </Text>
       </View>
 

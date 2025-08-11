@@ -1,9 +1,20 @@
 {
-  "common": { "loading": "Wczytywanie..." },
-  "quran": { "verse": "Wers" },
+  "api": {
+    "verseNotFound": "Werset {{verse}} nie został znaleziony"
+  },
+  "common": {
+    "loading": "Ładowanie...",
+    "versionApp": "Wersja",
+    "createdBy": "Stworzone przez",
+    "language": "Język",
+    "searchVersePlaceholder": "Wpisz sura:werset, np. 14:44"
+  },
+  "quran": {
+    "verse": "Werset"
+  },
   "screens": {
-    "verses": "Wersy",
+    "verses": "Wersety",
     "settings": "Ustawienia",
-    "clock": "Zegarek"
+    "clock": "Zegar"
   }
 }

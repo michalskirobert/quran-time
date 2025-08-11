@@ -1,9 +1,20 @@
 {
-  "common": { "loading": "Loading..." },
-  "quran": { "verse": "Wers" },
+  "api": {
+    "verseNotFound": "الآية {{verse}} غير موجودة"
+  },
+  "common": {
+    "loading": "جارٍ التحميل...",
+    "versionApp": "الإصدار",
+    "createdBy": "تم الإنشاء بواسطة",
+    "language": "اللغة",
+    "searchVersePlaceholder": "أدخل السورة:الآية، مثال 14:44"
+  },
+  "quran": {
+    "verse": "الآية"
+  },
   "screens": {
-    "verses": "Verses",
-    "settings": "Settings",
-    "clock": "Clock"
+    "verses": "الآيات",
+    "settings": "الإعدادات",
+    "clock": "الساعة"
   }
 }

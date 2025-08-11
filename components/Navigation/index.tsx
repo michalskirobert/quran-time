@@ -6,7 +6,6 @@ import { useState } from "react";
 import Clock from "@screens/clock";
 import Book from "@screens/book";
 import Settings from "@screens/settings";
-import QuranBook from "@src/screens/test";
 
 export const Navigation = () => {
   const { i18n, t } = useTranslation("screens");
@@ -32,19 +31,12 @@ export const Navigation = () => {
       focusedIcon: "cog",
       unfocusedIcon: "cog-outline",
     },
-    {
-      key: "test",
-      title: "test",
-      focusedIcon: "cog",
-      unfocusedIcon: "cog-outline",
-    },
   ];
 
   const renderScene = BottomNavigation.SceneMap({
     clock: Clock,
     book: Book,
     settings: Settings,
-    test: QuranBook,
   });
 
   return (

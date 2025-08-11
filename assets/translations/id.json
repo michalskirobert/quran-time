@@ -1,9 +1,20 @@
 {
-  "common": { "loading": "Loading..." },
-  "quran": { "verse": "Wers" },
+  "api": {
+    "verseNotFound": "Ayat {{verse}} tidak ditemukan"
+  },
+  "common": {
+    "loading": "Memuat...",
+    "versionApp": "Versi",
+    "createdBy": "Dibuat oleh",
+    "language": "Bahasa",
+    "searchVersePlaceholder": "Masukkan surah:ayat, mis. 14:44"
+  },
+  "quran": {
+    "verse": "Ayat"
+  },
   "screens": {
-    "verses": "Wersy",
-    "settings": "Ustawienia",
-    "clock": "Zegarek"
+    "verses": "Ayat",
+    "settings": "Pengaturan",
+    "clock": "Jam"
   }
 }
