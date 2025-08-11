@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Screen } from "@src/components/shared/screen";
 import { useQuran } from "@src/hooks/use-quran";
 import { useTranslation } from "react-i18next";
 import { View, StyleSheet, ScrollView } from "react-native";
 import { Searchbar, Text, ActivityIndicator } from "react-native-paper";
+import { AyahData } from "@src/hooks/use-quran/types";
 
 const Book = () => {
   const { t } = useTranslation();
@@ -14,11 +15,30 @@ const Book = () => {
 
   const [query, setQuery] = useState("");
 
-  const { surah, text } = data?.translated?.data || {};
+  const processedData = useMemo((): Partial<AyahData> => {
+    if (!data)
+      return {
+        surah: {
+          englishName: "",
+          name: "",
+          number: 0,
+          englishNameTranslation: "",
+          numberOfAyahs: 0,
+          revelationType: "",
+        },
+        text: "",
+        numberInSurah: 0,
+        number: 0,
+      };
 
-  const { name, englishName, number } = surah || {};
+    const translatedData = data.translated?.data || {};
+    const originData = data.origin?.data || {};
 
-  const { text: arabicText } = data?.origin?.data || {};
+    return {
+      ...originData,
+      ...translatedData,
+    };
+  }, [data]);
 
   return (
     <Screen title={t("screens:verses")}>
@@ -43,14 +63,20 @@ const Book = () => {
 
         {error && <Text style={styles.error}>{error}</Text>}
 
-        {!!data?.translated?.data?.text && (
+        {!!processedData.text && (
           <ScrollView style={styles.verseContainer}>
             <Text style={styles.surahName}>
-              ({number || ""}) {name || ""}{" "}
-              {englishName ? `(${englishName})` : ""}
+              ({processedData.numberInSurah}) {processedData.surah.name}{" "}
+              {processedData.surah.englishName
+                ? `(${processedData.surah.englishName})`
+                : ""}
             </Text>
-            <Text style={styles.arabicVerse}>{arabicText || ""}</Text>
-            <Text style={styles.translation}>{text || ""}</Text>
+            <Text style={styles.arabicVerse}>{processedData.text}</Text>
+            {data?.translated?.data?.text && (
+              <Text style={styles.translation}>
+                {data.translated.data.text}
+              </Text>
+            )}
           </ScrollView>
         )}
       </View>
